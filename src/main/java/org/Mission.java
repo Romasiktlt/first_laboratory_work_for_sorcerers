@@ -2,6 +2,7 @@ package org;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 
@@ -16,10 +17,12 @@ public class Mission {
     private int damageCost;
     private Curse curse;
 
+    @JsonProperty("sorcerers")
     @JacksonXmlElementWrapper(localName = "sorcerers")
     @JacksonXmlProperty(localName = "sorcerer")
-    private List<Sorcerer> sorceres;
+    private List<Sorcerer> sorcerers;
 
+    @JsonProperty("techniques")
     @JacksonXmlElementWrapper(localName = "techniques")
     @JacksonXmlProperty(localName = "technique")
     private List<Technique> techniques;
@@ -77,12 +80,12 @@ public class Mission {
         this.curse = curse;
     }
 
-    public List<Sorcerer> getSorceres() {
-        return sorceres;
+    public List<Sorcerer> getSorcerers() {
+        return sorcerers;
     }
 
-    public void setSorceres(List<Sorcerer> sorceres) {
-        this.sorceres = sorceres;
+    public void setSorcerers(List<Sorcerer> sorcerers) {
+        this.sorcerers = sorcerers;
     }
 
     public List<Technique> getTechniques() {

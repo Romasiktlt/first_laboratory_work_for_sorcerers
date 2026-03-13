@@ -39,7 +39,7 @@ public class MissionTxtParser extends AbstractParser<Mission> {
         Curse curse = new Curse();
         mission.setCurse(curse);
         mission.setTechniques(new ArrayList<>());
-        mission.setSorceres(new ArrayList<>());
+        mission.setSorcerers(new ArrayList<>());
 
         char[] ar = new char[chars.size()];
         for (int i=0; i<chars.size(); i++) {
@@ -49,27 +49,27 @@ public class MissionTxtParser extends AbstractParser<Mission> {
         for (String line: txt) {
             line = line.trim();
             if (line.isEmpty()) {continue;}
-            if (line.startsWith("Mission ID:")) {
-                mission.setMissionId(line.substring("Mission ID:".length()).trim());
-            } else if (line.startsWith("Date:")) {
-                mission.setDate(line.substring("Date:".length()).trim());
-            } else if (line.startsWith("Location:")) {
-                mission.setLocation(line.substring("Location:".length()).trim());
-            } else if (line.startsWith("Outcome:")) {
-                mission.setOutcome(line.substring("Outcome:".length()).trim());
-            } else if (line.startsWith("Damage Cost:")) {
+            if (line.startsWith("missionId:")) {
+                mission.setMissionId(line.substring("missionId:".length()).trim());
+            } else if (line.startsWith("date:")) {
+                mission.setDate(line.substring("date:".length()).trim());
+            } else if (line.startsWith("location:")) {
+                mission.setLocation(line.substring("location:".length()).trim());
+            } else if (line.startsWith("outcome:")) {
+                mission.setOutcome(line.substring("outcome:".length()).trim());
+            } else if (line.startsWith("damageCost:")) {
                 try {
-                    int damage = Integer.parseInt(line.substring("Damage Cost:".length()).trim());
+                    int damage = Integer.parseInt(line.substring("damageCost:".length()).trim());
                     mission.setDamageCost(damage);
                 } catch (NumberFormatException e) {
                     System.err.println("Ошибка в прочтении дамага: " + line);
                 }
-            } else if (line.startsWith("Curse Name:")) {
-                curse.setName(line.substring("Curse Name:".length()).trim());
-            } else if (line.startsWith("Threat Level:")) {
-                curse.setThreatLevel(line.substring("Threat Level:".length()).trim());
-            } else if (line.startsWith("Note:")) {
-                mission.setComment(line.substring("Note:".length()).trim());
+            } else if (line.startsWith("curse.name:")) {
+                curse.setName(line.substring("curse.name:".length()).trim());
+            } else if (line.startsWith("curse.threatLevel:")) {
+                curse.setThreatLevel(line.substring("curse.threatLevel:".length()).trim());
+            } else if (line.startsWith("note:")) {
+                mission.setComment(line.substring("note:".length()).trim());
             }
         }
         return mission;

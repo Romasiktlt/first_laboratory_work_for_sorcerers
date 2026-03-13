@@ -1,7 +1,6 @@
 package org;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -68,7 +67,7 @@ public class CUI {
         System.out.println("Название проклятия: " + mission.getCurse().getName() +
                 ". Его уровень опасности: " + mission.getCurse().getThreatLevel());
         System.out.println("Маги: ");
-        for (Sorcerer s: mission.getSorceres()) {
+        for (Sorcerer s: mission.getSorcerers()) {
             System.out.println(s.getName() + ". Его ранг: " + s.getRank());
         }
         System.out.println("Техники: ");
@@ -77,6 +76,7 @@ public class CUI {
                     "\", типа \"" + t.getType() + "\" владельца " + t.getOwner() +
                     " с уроном " + t.getDamage());
         }
+        System.out.println("Комментарий к миссии: " + mission.getComment());
         System.out.println("-----------------------------------------------");
     }
 }
