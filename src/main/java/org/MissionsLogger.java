@@ -13,21 +13,29 @@ public class MissionsLogger {
     private final File file = new File(LOGS_PATH);
 
     public void writeLog(Mission mission) {
-        List<Mission> missions;
         try {
-            if (file.exists() && file.length() > 0) {
-                CollectionType lstType = mapper.getTypeFactory().constructCollectionType(ArrayList.class,
-                        Mission.class);
-                missions = mapper.readValue(file, lstType);
-            } else {
-                missions = new ArrayList<>();
-            }
+            List<Mission> missions = getLogs();
             missions.add(mission);
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, missions);
             System.out.println("Миссия " + mission.getMissionId() + " сохранена.");
-        } catch (IOException e) {
-            System.err.println("В файле логов что-то не так");
+        }
+        catch (IOException e) {
+            System.err.println("В файле логов что-то не так!");
             e.printStackTrace();
+        }
+    }
+
+    public List<Mission> getLogs() {
+        if (!file.exists() || file.length() == 0) {return new ArrayList<>();}
+        try {
+            CollectionType lstType = mapper.getTypeFactory().constructCollectionType(ArrayList.class,
+                    Mission.class);
+            return mapper.readValue(file, lstType);
+        }
+        catch (IOException e) {
+            System.err.println("В файле логов что-то не так!");
+            e.printStackTrace();
+            return new ArrayList<>();
         }
     }
 }
