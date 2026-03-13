@@ -2,7 +2,7 @@ package org;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 
-public class MissionJsonParser extends AbstractParser {
+public class MissionJsonParser extends AbstractParser<Mission> {
     private final ObjectMapper mapper = new ObjectMapper();
 
     @Override
