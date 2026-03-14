@@ -1,4 +1,6 @@
-package org;
+package org.parsers;
+
+import org.model.Mission;
 
 import java.io.File;
 

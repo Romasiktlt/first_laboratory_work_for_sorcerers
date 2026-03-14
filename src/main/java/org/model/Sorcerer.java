@@ -1,4 +1,4 @@
-package org;
+package org.model;
 
 public class Sorcerer {
     private String name;

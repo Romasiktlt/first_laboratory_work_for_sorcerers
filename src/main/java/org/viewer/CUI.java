@@ -1,4 +1,11 @@
-package org;
+package org.viewer;
+
+import org.logger.MissionsLogger;
+import org.parsers.Parser;
+import org.model.Mission;
+import org.model.Sorcerer;
+import org.model.Technique;
+import org.parsers.MissionParserFactory;
 
 import java.io.File;
 import java.util.List;

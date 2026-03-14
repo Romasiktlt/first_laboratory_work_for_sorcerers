@@ -1,7 +1,9 @@
-package org;
+package org.logger;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.CollectionType;
+import org.model.Mission;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,7 +19,7 @@ public class MissionsLogger {
             List<Mission> missions = getLogs();
             missions.add(mission);
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, missions);
-            System.out.println("Миссия " + mission.getMissionId() + " сохранена.");
+            System.out.println("Миссия " + mission.getMissionId() + " сохранена.\n\n");
         }
         catch (IOException e) {
             System.err.println("В файле логов что-то не так!");

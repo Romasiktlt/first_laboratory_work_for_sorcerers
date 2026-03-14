@@ -1,4 +1,4 @@
-package org;
+package org.parsers;
 import java.io.File;
 
 public interface Parser<T> {

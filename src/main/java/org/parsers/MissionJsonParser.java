@@ -1,5 +1,7 @@
-package org;
+package org.parsers;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.model.Mission;
+
 import java.io.File;
 
 public class MissionJsonParser extends AbstractParser<Mission> {

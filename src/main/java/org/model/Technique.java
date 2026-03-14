@@ -1,4 +1,4 @@
-package org;
+package org.model;
 
 public class Technique {
     private String name;

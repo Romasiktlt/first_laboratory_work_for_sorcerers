@@ -1,6 +1,8 @@
-package org;
+package org.parsers;
 
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import org.model.Mission;
+
 import java.io.File;
 
 public class MissionXmlParser extends AbstractParser<Mission> {
