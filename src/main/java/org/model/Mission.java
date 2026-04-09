@@ -3,11 +3,15 @@ package org.model;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+@JsonDeserialize(builder = MissionBuilder.class)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Mission {
     private String missionId;
@@ -16,6 +20,7 @@ public class Mission {
     private String outcome;
     private int damageCost;
     private Curse curse;
+    private Map<String, String> extraFields = new HashMap<>();
 
     @JsonProperty("sorcerers")
     @JacksonXmlElementWrapper(localName = "sorcerers")
@@ -102,5 +107,13 @@ public class Mission {
 
     public void setComment(String comment) {
         this.comment = comment;
+    }
+
+    public Map<String, String> getExtraFields() {
+        return extraFields;
+    }
+
+    public void setExtraFields(Map<String, String> extraFields) {
+        this.extraFields = extraFields;
     }
 }

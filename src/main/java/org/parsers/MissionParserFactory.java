@@ -3,13 +3,22 @@ package org.parsers;
 import org.model.Mission;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MissionParserFactory {
-    public static Parser<Mission> get_parser(File file) {
-        String a = file.getName();
-        if (a.endsWith(".json")) {return new MissionJsonParser();}
-        else if (a.endsWith(".xml")) {return new MissionXmlParser();}
-        else if (a.endsWith(".txt")) {return new MissionTxtParser();}
-        else {throw new IllegalArgumentException("Этот файл не поддерживается.");}
+    private final List<Parser<Mission>> parsers = new ArrayList<>();
+
+    public void register_parser(Parser<Mission> p) {
+        parsers.add(p);
+    }
+
+    public Parser<Mission> get_parser(File file) {
+        for (Parser<Mission> p: parsers) {
+            if (p.can_parse(file)) {
+                return p;
+            }
+        }
+        throw new IllegalArgumentException("Такой формат не поддерживается!");
     }
 }
