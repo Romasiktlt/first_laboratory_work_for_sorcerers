@@ -29,7 +29,6 @@ public class MissionTxtParser extends AbstractParser<Mission> {
                     currentSection = line.substring(1, line.length() - 1).toUpperCase();
                     continue;
                 }
-
                 String[] parts = line.split("=", 2);
                 if (parts.length < 2) continue;
                 String key = parts[0].trim();
@@ -37,7 +36,6 @@ public class MissionTxtParser extends AbstractParser<Mission> {
                 processField(currentSection, key, value, builder);
             }
         }
-
         return builder.build();
     }
 

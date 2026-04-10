@@ -1,9 +1,6 @@
 package org;
 
-import org.parsers.MissionBinParser;
-import org.parsers.MissionJsonParser;
-import org.parsers.MissionTxtParser;
-import org.parsers.MissionXmlParser;
+import org.parsers.*;
 import org.viewer.CUI;
 
 public class Main {
@@ -13,6 +10,7 @@ public class Main {
         interf.add_parser(new MissionTxtParser());
         interf.add_parser(new MissionXmlParser());
         interf.add_parser(new MissionJsonParser());
+        interf.add_parser(new MissionYamlParser());
         interf.show_interface();
         // C:/Users/romch/Downloads/Данные о миссиях. Вариант 1/Mission A1.json
     }

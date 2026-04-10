@@ -15,9 +15,7 @@ public class MissionParserFactory {
 
     public Parser<Mission> get_parser(File file) {
         for (Parser<Mission> p: parsers) {
-            if (p.can_parse(file)) {
-                return p;
-            }
+            if (p.can_parse(file)) return p;
         }
         throw new IllegalArgumentException("Такой формат не поддерживается!");
     }

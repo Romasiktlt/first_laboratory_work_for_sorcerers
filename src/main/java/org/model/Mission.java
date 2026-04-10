@@ -20,19 +20,9 @@ public class Mission {
     private String outcome;
     private int damageCost;
     private Curse curse;
-    private Map<String, String> extraFields = new HashMap<>();
-
-    @JsonProperty("sorcerers")
-    @JacksonXmlElementWrapper(localName = "sorcerers")
-    @JacksonXmlProperty(localName = "sorcerer")
+    private Map<String, Object> extraFields = new HashMap<>();
     private List<Sorcerer> sorcerers;
-
-    @JsonProperty("techniques")
-    @JacksonXmlElementWrapper(localName = "techniques")
-    @JacksonXmlProperty(localName = "technique")
     private List<Technique> techniques;
-
-    @JsonAlias({"comment", "note"})
     private String comment = "Без комментариев о миссии";
 
     public Mission() {}
@@ -109,11 +99,11 @@ public class Mission {
         this.comment = comment;
     }
 
-    public Map<String, String> getExtraFields() {
+    public Map<String, Object> getExtraFields() {
         return extraFields;
     }
 
-    public void setExtraFields(Map<String, String> extraFields) {
+    public void setExtraFields(Map<String, Object> extraFields) {
         this.extraFields = extraFields;
     }
 }

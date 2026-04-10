@@ -17,14 +17,12 @@ public class MissionBinParser extends AbstractParser<Mission> {
     @Override
     protected Mission parseFile(File file) throws Exception {
         MissionBuilder builder = new MissionBuilder();
-
         try (Scanner scanner = new Scanner(new FileInputStream(file), StandardCharsets.UTF_8)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine().trim();
                 if (line.isEmpty()) continue;
                 String[] parts = line.split("\\|");
                 String command = parts[0];
-
                 switch (command) {
                     case "MISSION_CREATED":
                         if (parts.length >= 4) {
@@ -33,14 +31,12 @@ public class MissionBinParser extends AbstractParser<Mission> {
                             builder.setLocation(parts[3]);
                         }
                         break;
-
                     case "CURSE_DETECTED":
                         if (parts.length >= 3) {
                             builder.setCurseName(parts[1]);
                             builder.setCurseThreatLevel(parts[2]);
                         }
                         break;
-
                     case "SORCERER_ASSIGNED":
                         if (parts.length >= 3) {
                             builder.setSorcererData("name", parts[1]);
@@ -48,7 +44,6 @@ public class MissionBinParser extends AbstractParser<Mission> {
                             builder.commitSorcerer();
                         }
                         break;
-
                     case "TECHNIQUE_USED":
                         if (parts.length >= 5) {
                             builder.setTechniqueData("name", parts[1]);
@@ -58,7 +53,6 @@ public class MissionBinParser extends AbstractParser<Mission> {
                             builder.commitTechnique();
                         }
                         break;
-
                     case "MISSION_RESULT":
                         if (parts.length >= 3) {
                             builder.setOutcome(parts[1]);
@@ -68,21 +62,18 @@ public class MissionBinParser extends AbstractParser<Mission> {
                             }
                         }
                         break;
-
                     case "TIMELINE_EVENT":
                         if (parts.length >= 4) {
                             String time = parts[1];
                             builder.addExtraField("TIMELINE." + time, parts[2] + " - " + parts[3]);
                         }
                         break;
-
                     case "ENEMY_ACTION":
                         if (parts.length >= 3) {
                             builder.addExtraField("ENEMY_ACTION.", parts[1] +
                                     " (" + parts[2] + ")");
                         }
                         break;
-
                     case "CIVILIAN_IMPACT":
                         for (int i = 1; i < parts.length; i++) {
                             String[] impactData = parts[i].split("=", 2);
@@ -91,14 +82,12 @@ public class MissionBinParser extends AbstractParser<Mission> {
                             }
                         }
                         break;
-
                     default:
                         builder.addExtraField("UNKNOWN_EVENT." + command, line);
                         break;
                 }
             }
         }
-
         return builder.build();
     }
 }

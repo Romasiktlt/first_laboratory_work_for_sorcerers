@@ -1,12 +1,18 @@
 package org.model;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@JsonPOJOBuilder(withPrefix = "set")
 public class MissionBuilder {
     private String missionId;
     private String date;
@@ -14,16 +20,13 @@ public class MissionBuilder {
     private String outcome;
     private int damageCost;
     private String comment = "Без комментариев о миссии";
-
     private Curse curse = new Curse();
     private List<Sorcerer> sorcerers = new ArrayList<>();
     private List<Technique> techniques = new ArrayList<>();
-
-    private Map<String, String> extraFields = new HashMap<>();
+    private Map<String, Object> extraFields = new HashMap<>();
 
     private String tempSorcererName;
     private String tempSorcererRank;
-
     private String tempTechniqueName;
     private String tempTechniqueType;
     private String tempTechniqueOwner;
@@ -55,6 +58,7 @@ public class MissionBuilder {
         return this;
     }
 
+    @JsonAlias({"comment", "note"})
     public MissionBuilder setComment(String comment) {
         this.comment = comment;
         return this;
@@ -67,6 +71,9 @@ public class MissionBuilder {
         return this;
     }
 
+    @JsonProperty("sorcerers")
+    @JacksonXmlElementWrapper(localName = "sorcerers")
+    @JacksonXmlProperty(localName = "sorcerer")
     public MissionBuilder setSorcerers(List<Sorcerer> sorcerers) {
         if (sorcerers != null) {
             this.sorcerers = new ArrayList<>(sorcerers);
@@ -74,15 +81,13 @@ public class MissionBuilder {
         return this;
     }
 
+    @JsonProperty("techniques")
+    @JacksonXmlElementWrapper(localName = "techniques")
+    @JacksonXmlProperty(localName = "technique")
     public MissionBuilder setTechniques(List<Technique> techniques) {
         if (techniques != null) {
             this.techniques = new ArrayList<>(techniques);
         }
-        return this;
-    }
-
-    public MissionBuilder addExtraField(String key, String value) {
-        this.extraFields.put(key, value);
         return this;
     }
 
@@ -91,13 +96,12 @@ public class MissionBuilder {
         return this;
     }
 
-    public MissionBuilder setExtraFields(Map<String, String> extraFields) {
+    public MissionBuilder setExtraFields(Map<String, Object> extraFields) {
         if (extraFields != null) {
             this.extraFields.putAll(extraFields);
         }
         return this;
     }
-
 
     public MissionBuilder setCurseName(String name) {
         this.curse.setName(name);
@@ -151,7 +155,7 @@ public class MissionBuilder {
 
     @JsonAnySetter
     public MissionBuilder addExtraField(String key, Object value) {
-        this.extraFields.put(key, String.valueOf(value));
+        this.extraFields.put(key, value);
         return this;
     }
 
@@ -173,7 +177,6 @@ public class MissionBuilder {
             mission.setExtraFields(new HashMap<>());
         }
         mission.getExtraFields().putAll(this.extraFields);
-
         return mission;
     }
 }
