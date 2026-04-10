@@ -1,16 +1,18 @@
 package org.parsers;
 
+import org.source.MissionDataSource;
+
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 
 public abstract class AbstractParser<T> implements Parser<T> {
     @Override
-    public T parse(File file) throws Exception {
-        if (file == null || !file.exists()) {
-            throw new FileNotFoundException();
+    public T parse(MissionDataSource source) throws Exception {
+        try (InputStream is = source.getInputStream()) {
+            return parseFromStream(is);
         }
-        return parseFile(file);
     }
 
-    protected abstract T parseFile(File file) throws Exception;
+    protected abstract T parseFromStream(InputStream is) throws Exception;
 }

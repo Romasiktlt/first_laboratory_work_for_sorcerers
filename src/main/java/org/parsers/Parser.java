@@ -1,7 +1,9 @@
 package org.parsers;
+import org.source.MissionDataSource;
+
 import java.io.File;
 
 public interface Parser<T> {
-    T parse(File file) throws Exception;
-    boolean can_parse(File file);
+    T parse(MissionDataSource source) throws Exception;
+    boolean can_parse(MissionDataSource source);
 }

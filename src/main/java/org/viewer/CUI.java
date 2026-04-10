@@ -6,6 +6,8 @@ import org.model.Mission;
 import org.model.Sorcerer;
 import org.model.Technique;
 import org.parsers.MissionParserFactory;
+import org.source.FileDataSource;
+import org.source.MissionDataSource;
 import org.viewer.printer.*;
 
 import java.io.File;
@@ -42,20 +44,20 @@ public class CUI {
                 case "2":
                     System.out.print("Введите путь к файлу миссии: ");
                     String path = scanner.nextLine();
-                    File file = new File(path);
-                    if (file.exists() && file.isFile()) {
+                    MissionDataSource source = new FileDataSource(new File(path));
+                    if (source.isValid()) {
                         try {
-                            Parser<Mission> parser = parserFactory.get_parser(file);
-                            Mission mission = parser.parse(file);
-                            System.out.println("\nФайл успешно обработан:");
+                            Parser<Mission> parser = parserFactory.get_parser(source);
+                            Mission mission = parser.parse(source);
+                            System.out.println("\nИсточник успешно обработан:");
                             printMission(mission);
                             logger.writeLog(mission);
                         } catch (Exception e) {
-                            System.err.println("Ошибка при обработке файла: " + e.getMessage());
+                            System.err.println("Ошибка при обработке источника: " + e.getMessage());
                             e.printStackTrace();
                         }
                     } else {
-                        System.out.println("Ошибка: Файл не найден по указанному пути.\n");
+                        System.out.println("Ошибка: Источник недоступен.\n");
                     }
                     break;
                 case "3":

@@ -2,25 +2,27 @@ package org.parsers;
 
 import org.model.Mission;
 import org.model.MissionBuilder;
+import org.source.MissionDataSource;
+
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class MissionTxtParser extends AbstractParser<Mission> {
 
     @Override
-    public boolean can_parse(File file) {
-        String name = file.getName();
-        return name.endsWith(".txt");
+    public boolean can_parse(MissionDataSource source) {
+        return source.getIdentifier().endsWith(".txt");
     }
 
     @Override
-    protected Mission parseFile(File file) throws Exception {
+    protected Mission parseFromStream(InputStream is) throws Exception {
         MissionBuilder builder = new MissionBuilder();
         String currentSection = "";
 
-        try (Scanner scanner = new Scanner(new FileInputStream(file), StandardCharsets.UTF_8)) {
+        try (Scanner scanner = new Scanner(is, StandardCharsets.UTF_8)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine().trim();
                 if (line.isEmpty()) continue;

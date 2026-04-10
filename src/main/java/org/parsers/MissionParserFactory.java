@@ -1,6 +1,7 @@
 package org.parsers;
 
 import org.model.Mission;
+import org.source.MissionDataSource;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -13,9 +14,9 @@ public class MissionParserFactory {
         parsers.add(p);
     }
 
-    public Parser<Mission> get_parser(File file) {
+    public Parser<Mission> get_parser(MissionDataSource source) {
         for (Parser<Mission> p: parsers) {
-            if (p.can_parse(file)) return p;
+            if (p.can_parse(source)) return p;
         }
         throw new IllegalArgumentException("Такой формат не поддерживается!");
     }
