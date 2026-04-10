@@ -4,7 +4,7 @@ import org.model.Mission;
 import org.model.Sorcerer;
 
 public class BasicMissionDecorator extends AbstractMissionDecorator {
-    BasicMissionDecorator (MissionPrinter m) {super(m);}
+    public BasicMissionDecorator(MissionPrinter m) {super(m);}
 
     @Override
     public String formalize(Mission mission) {

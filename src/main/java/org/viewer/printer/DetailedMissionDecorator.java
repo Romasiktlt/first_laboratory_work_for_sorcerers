@@ -3,8 +3,8 @@ package org.viewer.printer;
 import org.model.Mission;
 import org.model.Technique;
 
-public class DetatiledMissionDecorator extends AbstractMissionDecorator {
-    DetatiledMissionDecorator(MissionPrinter p) {super(p);}
+public class DetailedMissionDecorator extends AbstractMissionDecorator {
+    public DetailedMissionDecorator(MissionPrinter p) {super(p);}
 
     @Override
     public String formalize(Mission m) {

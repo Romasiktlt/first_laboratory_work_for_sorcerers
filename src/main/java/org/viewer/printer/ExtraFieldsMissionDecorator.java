@@ -5,7 +5,7 @@ import org.model.Mission;
 import java.util.Map;
 
 public class ExtraFieldsMissionDecorator extends AbstractMissionDecorator {
-    ExtraFieldsMissionDecorator(MissionPrinter p) {super(p);}
+    public ExtraFieldsMissionDecorator(MissionPrinter p) {super(p);}
 
     @Override
     public String formalize(Mission m) {
