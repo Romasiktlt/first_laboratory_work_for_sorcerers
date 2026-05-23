@@ -1,0 +1,105 @@
+package org.pack.missions_web.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@JsonDeserialize(builder = MissionBuilder.class)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Mission {
+    private String missionId;
+    private String date;
+    private String location;
+    private String outcome;
+    private int damageCost;
+    private Curse curse;
+    private Map<String, Object> extraFields = new HashMap<>();
+    private List<Sorcerer> sorcerers;
+    private List<Technique> techniques;
+    private String comment = "Без комментариев о миссии";
+
+    public Mission() {}
+
+    public String getMissionId() {
+        return missionId;
+    }
+
+    public void setMissionId(String missionId) {
+        this.missionId = missionId;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getOutcome() {
+        return outcome;
+    }
+
+    public void setOutcome(String outcome) {
+        this.outcome = outcome;
+    }
+
+    public int getDamageCost() {
+        return damageCost;
+    }
+
+    public void setDamageCost(int damageCost) {
+        this.damageCost = damageCost;
+    }
+
+    public Curse getCurse() {
+        return curse;
+    }
+
+    public void setCurse(Curse curse) {
+        this.curse = curse;
+    }
+
+    public List<Sorcerer> getSorcerers() {
+        return sorcerers;
+    }
+
+    public void setSorcerers(List<Sorcerer> sorcerers) {
+        this.sorcerers = sorcerers;
+    }
+
+    public List<Technique> getTechniques() {
+        return techniques;
+    }
+
+    public void setTechniques(List<Technique> techniques) {
+        this.techniques = techniques;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public Map<String, Object> getExtraFields() {
+        return extraFields;
+    }
+
+    public void setExtraFields(Map<String, Object> extraFields) {
+        this.extraFields = extraFields;
+    }
+}

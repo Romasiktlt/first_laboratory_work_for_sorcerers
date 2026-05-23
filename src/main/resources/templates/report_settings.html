@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Параметры отчета</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container my-5" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">Конфигуратор Декораторов Отчета</h3>
+        </div>
+        <div class="card-body">
+
+            <form th:action="@{/report/generate}" method="post">
+
+                <input type="hidden" th:each="id : ${missionIds}" name="missionIds" th:value="${id}"/>
+
+                <div class="alert alert-info mb-4">
+                    <strong>Выбрано миссий для кастомизации:</strong> <span th:text="${#lists.size(missionIds)}">0</span> шт.
+                </div>
+
+                <h5 class="text-primary border-bottom pb-2 mb-3">Выберите слои форматирования (Декораторы):</h5>
+
+                <div class="p-3 bg-white rounded border mb-4">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="basePrinter" checked disabled>
+                        <label class="form-check-label fw-bold text-success" for="basePrinter">
+                            Основная сводка (BasicMissionPrinter) <span class="badge bg-secondary">Обязательно</span>
+                        </label>
+                        <div class="form-text">Выводит ID миссии, локацию и финальный исход.</div>
+                    </div>
+
+                    <div class="form-check mb-3 border-top pt-2">
+                        <input class="form-check-input" type="checkbox" name="useBasicDecorator" id="useBasic" checked>
+                        <label class="form-check-label fw-bold" for="useBasic">
+                            Данные проклятия и магов (BasicMissionDecorator)
+                        </label>
+                        <div class="form-text">Добавляет имя проклятия, уровень угрозы и полный список участвовавших магов с их рангами.</div>
+                    </div>
+
+                    <div class="form-check mb-3 border-top pt-2">
+                        <input class="form-check-input" type="checkbox" name="useDetailedDecorator" id="useDetailed" checked>
+                        <label class="form-check-label fw-bold" for="useDetailed">
+                            Детализация ущерба и техник (DetailedMissionDecorator)
+                        </label>
+                        <div class="form-text">Добавляет точную дату, материальный ущерб (иены), таблицу зафиксированных проклятых техник и комментарий штаба.</div>
+                    </div>
+
+                    <div class="form-check mb-2 border-top pt-2">
+                        <input class="form-check-input" type="checkbox" name="useExtraDecorator" id="useExtra">
+                        <label class="form-check-label fw-bold" for="useExtra">
+                            Дополнительные метаданные (ExtraFieldsMissionDecorator)
+                        </label>
+                        <div class="form-text">Включает динамические и вложенные свойства из JSON/YAML файлов, не вошедшие в стандартную структуру.</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a th:href="@{/missions}" class="btn btn-outline-secondary">Назад к архиву</a>
+                    <button type="submit" class="btn btn-success btn-lg">Сформировать цепочку декораторов</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

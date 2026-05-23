@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: missions-archive
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/missions_db
+    username: roma
+    password: 1
+    driver-class-name: org.postgresql.Driver
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  main:
+    allow-bean-definition-overriding: true
+
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG

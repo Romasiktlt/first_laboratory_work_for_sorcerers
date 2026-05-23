@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование миссии</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container my-5" style="max-width: 800px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Редактирование миссии #<span th:text="${mission.missionId}"></span></h3>
+            <a th:href="@{/missions}" class="btn btn-sm btn-outline-light">Отмена</a>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/missions/edit/save}" th:object="${mission}" method="post">
+                <input type="hidden" th:field="*{missionId}"/>
+
+                <h5 class="text-secondary border-bottom pb-2 mb-3">Основная информация</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Дата</label>
+                        <input type="text" class="form-control" th:field="*{date}" placeholder="ГГГГ-ММ-ДД" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Локация</label>
+                        <input type="text" class="form-control" th:field="*{location}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Результат миссии</label>
+                        <input type="text" class="form-control" th:field="*{outcome}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Материальный ущерб (иены)</label>
+                        <input type="number" class="form-control" th:field="*{damageCost}" required>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2 mb-3">Данные о Проклятии</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Название проклятия</label>
+                        <input type="text" class="form-control" th:field="*{curse.name}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Уровень угрозы</label>
+                        <select class="form-select" th:field="*{curse.threatLevel}">
+                            <option value="4 ранг">4 ранг</option>
+                            <option value="3 ранг">3 ранг</option>
+                            <option value="2 ранг">2 ранг</option>
+                            <option value="1 ранг">1 ранг</option>
+                            <option value="Особый">Особый уровень</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h5>Маги</h5>
+                <div th:each="sorcerer, itemStat : *{sorcerers}">
+                    <input type="text" th:field="*{sorcerers[__${itemStat.index}__].name}" placeholder="Имя">
+                    <input type="text" th:field="*{sorcerers[__${itemStat.index}__].rank}" placeholder="Ранг">
+                </div>
+
+                <h5>Техники</h5>
+                <div th:each="tech, itemStat : *{techniques}">
+                    <input type="text" th:field="*{techniques[__${itemStat.index}__].name}" placeholder="Название">
+                    <input type="text" th:field="*{techniques[__${itemStat.index}__].type}" placeholder="Тип">
+                    <input type="number" th:field="*{techniques[__${itemStat.index}__].damage}" placeholder="Урон">
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2 mb-3">Дополнительно</h5>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Комментарий штаба</label>
+                    <textarea class="form-control" th:field="*{comment}" rows="3" placeholder="Введите примечания..."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                    <a th:href="@{/missions}" class="btn btn-secondary btn-lg">Назад к архиву</a>
+                    <button type="submit" class="btn btn-success btn-lg">Сохранить изменения</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
