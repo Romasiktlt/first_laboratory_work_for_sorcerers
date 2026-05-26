@@ -56,48 +56,48 @@ public class MissionController {
         return "redirect:/missions";
     }
 
-@PostMapping("/upload")
-public String uploadMission(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
-    if (file.isEmpty()) {
-        redirectAttributes.addFlashAttribute("message", "Файл пуст! Выберите корректный файл миссии.");
-        return "redirect:/missions";
-    }
-
-    try {
-        MissionDataSource dataSource = new MissionDataSource() {
-            @Override
-            public String getIdentifier() {
-                return file.getOriginalFilename();
-            }
-
-            @Override
-            public InputStream getInputStream() throws IOException {
-                return file.getInputStream();
-            }
-
-            @Override
-            public boolean isValid() {
-                return true;
-            }
-        };
-
-        Parser<Mission> parser = parserFactory.get_parser(dataSource);
-
-        Mission mission = parser.parse(dataSource);
-
-        if (mission != null) {
-            missionService.saveMission(mission);
-            redirectAttributes.addFlashAttribute("message",
-                    "Миссия " + mission.getMissionId() + " успешно загружена через " + parser.getClass().getSimpleName() + "!");
+    @PostMapping("/upload")
+    public String uploadMission(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+        if (file.isEmpty()) {
+            redirectAttributes.addFlashAttribute("message", "Файл пуст! Выберите корректный файл миссии.");
+            return "redirect:/missions";
         }
 
-    } catch (IllegalArgumentException e) {
-        redirectAttributes.addFlashAttribute("message", e.getMessage());
-    } catch (Exception e) {
-        e.printStackTrace();
-        redirectAttributes.addFlashAttribute("message", "Ошибка при парсинге файла: " + e.getMessage());
-    }
+        try {
+            MissionDataSource dataSource = new MissionDataSource() {
+                @Override
+                public String getIdentifier() {
+                    return file.getOriginalFilename();
+                }
 
-    return "redirect:/missions";
-}
+                @Override
+                public InputStream getInputStream() throws IOException {
+                    return file.getInputStream();
+                }
+
+                @Override
+                public boolean isValid() {
+                    return true;
+                }
+            };
+
+            Parser<Mission> parser = parserFactory.get_parser(dataSource);
+
+            Mission mission = parser.parse(dataSource);
+
+            if (mission != null) {
+                missionService.saveMission(mission);
+                redirectAttributes.addFlashAttribute("message",
+                        "Миссия " + mission.getMissionId() + " успешно загружена через " + parser.getClass().getSimpleName() + "!");
+            }
+
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("message", e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            redirectAttributes.addFlashAttribute("message", "Ошибка при парсинге файла: " + e.getMessage());
+        }
+
+        return "redirect:/missions";
+    }
 }
